@@ -1,0 +1,10 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local settings and Vercel's project link
+.env*.local
+.vercel/

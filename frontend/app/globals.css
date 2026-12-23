@@ -1,0 +1,161 @@
+/* Colours as tokens, with a dark set when the device prefers it. Every text colour is
+   chosen to contrast with the surface it sits on. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #17202a;
+  --muted: #5a6674;
+  --line: #dbe1e8;
+  --accent: #2f6f5e;
+  --accent-ink: #ffffff;
+  --user: #2f6f5e;
+  --user-ink: #ffffff;
+  --coach: #ffffff;
+  --coach-ink: #17202a;
+  --error-bg: #fdecec;
+  --error-ink: #8a1c1c;
+  --ok: #2e8b57;
+  --bad: #c0392b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1418;
+    --surface: #182027;
+    --ink: #e8edf2;
+    --muted: #9aa7b4;
+    --line: #2a343e;
+    --accent: #5fb89c;
+    --accent-ink: #0b1512;
+    --user: #3f8f78;
+    --user-ink: #ffffff;
+    --coach: #1f2a33;
+    --coach-ink: #e8edf2;
+    --error-bg: #3a1c1c;
+    --error-ink: #ffb4b4;
+    --ok: #5fcf8f;
+    --bad: #ff7b72;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.shell {
+  max-width: 760px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 { margin: 0; font-size: 1.4rem; }
+.tagline { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.status-online .dot { background: var(--ok); }
+.status-offline .dot { background: var(--bad); }
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty { margin: auto 0; color: var(--muted); }
+.empty p { margin: 0 0 12px; }
+.starters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.note { font-size: 0.85rem; }
+
+.row { display: flex; }
+.row-user { justify-content: flex-end; }
+.row-coach { justify-content: flex-start; }
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;      /* keep the coach's line breaks and lists */
+  overflow-wrap: anywhere;    /* long words never push the page sideways */
+}
+.bubble-user { background: var(--user); color: var(--user-ink); border-bottom-right-radius: 4px; }
+.bubble-coach { background: var(--coach); color: var(--coach-ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.bubble-error { background: var(--error-bg); color: var(--error-ink); border-color: transparent; }
+.who { display: block; font-size: 0.75rem; font-weight: 600; opacity: 0.8; margin-bottom: 2px; }
+.thinking { color: var(--muted); }
+.dots { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+.composer { display: flex; gap: 8px; align-items: flex-end; }
+
+textarea {
+  flex: 1;
+  resize: none;
+  max-height: 180px;          /* grows with the text up to here, then scrolls */
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  border: 0;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+button:disabled { opacity: 0.55; cursor: default; }
+button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 6px 12px; }
+button.starter {
+  text-align: left;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
