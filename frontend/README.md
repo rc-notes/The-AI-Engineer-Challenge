@@ -49,7 +49,7 @@ Locally, `NEXT_PUBLIC_API_URL` points the page at `http://localhost:8000`. On Ve
 
 ## Deploy
 
-Deploy the whole repository from its root with `npx vercel --prod`; `vercel.json` builds this folder with Next.js and `api/index.py` as a Python function. Add `OPENAI_API_KEY`, `LLM_PROVIDER=openai` and `OPENAI_MODEL` in the Vercel project's environment variables, then deploy once more so they take effect.
+Import the repository in Vercel with the root directory left as `./`. `vercel.json` defines two Vercel Services in one project: `frontend` (this Next.js folder) and `backend` (the FastAPI app in `api/index.py`). Requests to `/api/...` go to the backend with the path unchanged; everything else goes to this page. Add `OPENAI_API_KEY`, `LLM_PROVIDER=openai` and `OPENAI_MODEL` in the Vercel project's environment variables before deploying, or deploy once more after adding them.
 
 ## Where things live
 
